@@ -114,9 +114,9 @@ Small library to restructure/load layers.
 ## psdshader.lua: --fix
 Small library to generate shaders for blending and clipping layers.
 - psdShader = require("psdshader")
-- psdShader.createShaderString(globalBlend,...)
+- psdShader.createShaderString(globalBlendmode, additionalClippingLayersBlendmode, ...)
 - psdShader.setShader(shader)
-- psdShader.drawClip(drawOrderIndex,...)
+- psdShader.drawClip(drawOrderIndex,image,x,y,r,sx,sy,ox,oy,kx,ky) (Rotation and shearing not implemented.)
 
 ### Simple blendmode sample code
 
