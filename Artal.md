@@ -1,7 +1,6 @@
 ### A .PSD parsing library for LÖVE
-Core library: artal.lua
 
-Purpose is to load the binary data of a .PSD file into LÖVE.
+Purpose is to expose the structure of .PSD files into LÖVE.
 - ImageData for the layers.
 - Names.
 - Blendmodes.
@@ -9,12 +8,34 @@ Purpose is to load the binary data of a .PSD file into LÖVE.
 - Structure, folder / image.
 
 ### API: --fix
-artal = require("artal.lua") -- Load Library
+artal = require("artal") -- Load Library
 
 - artal.newPSD(FileName or FileData) -- full structure with the layers loaded in as images.
 - artal.newPSD(FileName or FileData, "info") -- full structure.
 - artal.newPSD(FileName or FileData, Layer number) -- ImageData, "Offset X" and "Offset Y" for the specified layer number, nil if the layer is empty / folder.
 - artal.newPSD(FileName or FileData, "composed") -- ImageData of the composed image as it's stored in the psd file itself. (Note that Photoshop has an slightly erroneous implementation composing the alpha into the composed image. So images without a fully covered background will be slightly blended with white.)
+
+### Sample code:
+
+    artal = require("artal")
+    
+    local simpleSample = artal.newPSD("SomeFile.psd")
+
+    function love.draw()
+        for i = 1, #simpleSample do
+            if simpleSample[i].type == "image" then
+                love.graphics.draw(
+                    simpleSample[i].image,
+                    nil, -- Position X
+                    nil, -- Position Y
+                    nil, -- Rotation
+                    nil, -- Scale X
+                    nil, -- Scale Y
+                    simpleSample[i].ox, -- Offset X
+                    simpleSample[i].oy) -- Offset Y
+            end
+        end
+    end
 
 ### Structure of the table returned from artal.newPSD()
 This structure is generated from --fix. And you can use that to visualize your own tables.
@@ -82,6 +103,7 @@ This structure is generated from --fix. And you can use that to visualize your o
 	}
 
 ### Rendering: --fix
+
 Flattening: 
 Clipping layers: 
 Blendmodes implemented: Alpha, Multiply, Screen and Overlay.
@@ -92,4 +114,4 @@ Small library to restructure/load layers.
 ### Generate shader: --fix
 Small library to generate shaders for blend and clipping layers.
 
-### Sample code:
+
