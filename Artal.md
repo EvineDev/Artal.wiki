@@ -1,4 +1,3 @@
-# **Artal**
 ### A .PSD parsing library for LÖVE
 Core library: artal.lua
 
