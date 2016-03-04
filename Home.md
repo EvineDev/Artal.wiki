@@ -12,13 +12,75 @@ Purpose is to load the binary data of a .PSD file into LÖVE.
 ### API: --fix
 artal = require("artal.lua") -- Load Library
 
-- artal.newPSD(FileName or FileData) -- full structure with ImageData.
-- artal.newPSD(FileName or FileData, "info") -- full structure without ImageData.
+- artal.newPSD(FileName or FileData) -- full structure with the layers loaded in as images.
+- artal.newPSD(FileName or FileData, "info") -- full structure.
 - artal.newPSD(FileName or FileData, Layer number) -- ImageData, "Offset X" and "Offset Y" for the specified layer number, nil if the layer is empty / folder.
-- artal.newPSD(FileName or FileData, "composed") -- ImageData of the composed image as it's stored in the psd file itself. Note that Photoshop has an slightly erroneous implementation composing the alpha into the composed image. So images without a fully covered background will be slightly blended with white.
+- artal.newPSD(FileName or FileData, "composed") -- ImageData of the composed image as it's stored in the psd file itself. (Note that Photoshop has an slightly erroneous implementation composing the alpha into the composed image. So images without a fully covered background will be slightly blended with white.)
 
-### Structure: --fix
-show structure here
+### Structure of the table returned from artal.newPSD()
+This structure is generated from --fix. And you can use that to visualize your own tables.
+
+    {
+		-- Table with 5 indexes, and 2 string keys.
+		-- Array values are all of type: "table".
+		height = 600,
+		width = 600,
+		[1] = 
+		{
+			-- Table with 7 string keys.
+			oy = 0,
+			ox = 0,
+			image = "Image: 0x7f9ca8c9a4f0",
+			type = "image",
+			blend = "norm",
+			name = "Layer5",
+			clip = "false",
+		},
+		[2] = 
+		{
+			-- Table with 7 string keys.
+			oy = -126,
+			ox = 0,
+			image = "Image: 0x7f9ca8c9b9c0",
+			type = "image",
+			blend = "norm",
+			name = "Layer2",
+			clip = "false",
+		},
+		[3] = 
+		{
+			-- Table with 7 string keys.
+			oy = -41,
+			ox = -28,
+			image = "Image: 0x7f9ca8d312d0",
+			type = "image",
+			blend = "norm",
+			name = "Layer1",
+			clip = "false",
+		},
+		[4] = 
+		{
+			-- Table with 7 string keys.
+			oy = 0,
+			ox = 0,
+			image = "Image: 0x7f9caa9514d0",
+			type = "image",
+			blend = "norm",
+			name = "Layer3",
+			clip = "false",
+		},
+		[5] = 
+		{
+			-- Table with 7 string keys.
+			oy = -42,
+			ox = -112,
+			image = "Image: 0x7f9caa952200",
+			type = "image",
+			blend = "norm",
+			name = "Layer4",
+			clip = "false",
+		},
+	}
 
 ### Rendering: --fix
 Flattening: 
@@ -27,9 +89,6 @@ Blendmodes implemented: Alpha, Multiply, Screen and Overlay.
 
 ### Restructure: --fix
 Small library to restructure/load layers.
-
-### Table structure: --fix
-Small library to serialize a table to a string, so you can easily inspect the structure of artal.newPSD() return table or to verify your own tables.
 
 ### Generate shader: --fix
 Small library to generate shaders for blend and clipping layers.
