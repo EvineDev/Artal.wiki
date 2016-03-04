@@ -1,3 +1,4 @@
+# **Artal**
 ### A .PSD parsing library for LÖVE
 
 Purpose is to expose the structure of .PSD files into LÖVE.
@@ -7,9 +8,8 @@ Purpose is to expose the structure of .PSD files into LÖVE.
 - Clipping mode.
 - Structure, folder / image.
 
-### API: --fix
-artal = require("artal") -- Load Library
-
+## artal.lua
+- artal = require("artal") -- Load Library
 - artal.newPSD(FileName or FileData) -- full structure with the layers loaded in as images.
 - artal.newPSD(FileName or FileData, "info") -- full structure.
 - artal.newPSD(FileName or FileData, Layer number) -- ImageData, "Offset X" and "Offset Y" for the specified layer number, nil if the layer is empty / folder.
@@ -38,7 +38,7 @@ artal = require("artal") -- Load Library
     end
 
 ### Structure of the table returned from artal.newPSD()
-This structure is generated from --fix. And you can use that to visualize your own tables.
+This structure is generated from writetable.lua. And you can use that to visualize your own tables.
 
     {
 		-- Table with 5 indexes, and 2 string keys.
@@ -111,7 +111,29 @@ Blendmodes implemented: Alpha, Multiply, Screen and Overlay.
 ### Restructure: --fix
 Small library to restructure/load layers.
 
-### Generate shader: --fix
-Small library to generate shaders for blend and clipping layers.
+## psdshader.lua: --fix
+Small library to generate shaders for blending and clipping layers.
+- psdShader = require("psdshader")
+- psdShader.createShaderString(globalBlend,...)
+- psdShader.setShader(shader)
+- psdShader.drawClip(drawOrderIndex,...)
 
+### Simple blendmode sample code
 
+    psdShader = require("psdshader")
+
+    shaderString = psdShader.createShaderString("over") -- Overlay blendmode
+    --love.filesystem.write("ShaderInspect.glsl",shaderString) -- inspect the generated shader
+    blendShader = love.graphics.newShader(shaderString) -- Load the shader
+
+    someImage = love.graphics.newImage("someimagefile.png")
+
+    function love.draw()
+        psdShader.setShader(blendShader)
+        love.graphics.draw(someImage)
+        love.graphics.setShader()
+    end
+
+## writetable.lua
+Create a string from tables. So you can inspect tables created by artal.newPSD(). Or anything else for that matter.
+- writetable.createStringFromTable(table)
