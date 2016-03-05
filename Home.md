@@ -9,11 +9,11 @@ Purpose is to expose the structure of .PSD files into LÖVE.
 - Structure, folder / image.
 
 ## artal.lua
-- artal = require("artal") -- Load Library
-- artal.newPSD(FileName or FileData) -- full structure with the layers loaded in as images.
-- artal.newPSD(FileName or FileData, "info") -- full structure.
-- artal.newPSD(FileName or FileData, Layer number) -- ImageData, "Offset X" and "Offset Y" for the specified layer number, nil if the layer is empty / folder.
-- artal.newPSD(FileName or FileData, "composed") -- ImageData of the composed image as it's stored in the psd file itself. (Note that Photoshop has an slightly erroneous implementation composing the alpha into the composed image. So images without a fully covered background will be slightly blended with white.)
+- `artal = require("artal")` Load Library
+- `psdTable = artal.newPSD(FileName or FileData)` full structure with the layers loaded in as images.
+- `psdTable = artal.newPSD(FileName or FileData, "info")` full structure.
+- `ImageDataOrNil, ox, oy = artal.newPSD(FileName or FileData, Layer number)` ImageData, "Offset X" and "Offset Y" for the specified layer number, nil if the layer is empty / folder.
+- `ImageData = artal.newPSD(FileName or FileData, "composed")` ImageData of the composed image as it's stored in the psd file itself. (Note that Photoshop has an slightly erroneous implementation composing the alpha into the composed image. So images without a fully covered background will be slightly blended with white.)
 
 ### Sample code:
 
@@ -102,21 +102,27 @@ This structure is generated from writetable.lua. And you can use that to visuali
 		},
 	}
 
+## artalhelper.lua
+Some helper functions for easily loading / sorting the tables.
+- `artalHelper = require("artalhelper")`
+- `artalHelper.load(FileNameOrFileData,psdTable)` Load in images on layers that are image layer.
+- `psdTable = artalHelper.sortSimple(psdTable)`
+- `psdTable = artalHelper.sortRecursive(psdTable)`
+
+
 ### Rendering: --fix
 
 Flattening: 
 Clipping layers: 
 Blendmodes implemented: Alpha, Multiply, Screen and Overlay.
 
-### Restructure: --fix
-Small library to restructure/load layers.
-
 ## psdshader.lua: --fix
 Small library to generate shaders for blending and clipping layers.
-- psdShader = require("psdshader")
-- psdShader.createShaderString(globalBlendmode, additionalClippingLayersBlendmode, ...)
-- psdShader.setShader(shader)
-- psdShader.drawClip(drawOrderIndex,image,x,y,r,sx,sy,ox,oy,kx,ky) (Rotation and shearing not implemented.)
+- `psdShader = require("psdshader")`
+- `shaderString = psdShader.createShaderString(globalBlendmode, blendmodeBeingClipped, ...)`
+- `psdShader.setShader(shader)`
+- `psdShader.drawClip(drawOrderIndex,image,x,y,r,sx,sy,ox,oy,kx,ky)` (Rotation and shearing not implemented.)
+- `resultCanvas = psdShader.flatten(psdTableClipTo, psdTableBeingClipped, ...)` ox and oy will remain the same as the psdTableClipTo image. 
 
 ### Simple blendmode sample code
 
@@ -136,4 +142,4 @@ Small library to generate shaders for blending and clipping layers.
 
 ## writetable.lua
 Create a string from tables. So you can inspect tables created by artal.newPSD(). Or anything else for that matter.
-- writetable.createStringFromTable(table)
+- `tableAsString = writetable.createStringFromTable(table)`
