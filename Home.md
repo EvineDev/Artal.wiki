@@ -17,7 +17,7 @@ Purpose is to expose the structure of .PSD files into LÖVE.
 
 ### Sample code:
 
-    artal = require("artal")
+    local artal = require("artal")
     
     local simpleSample = artal.newPSD("SomeFile.psd")
 
