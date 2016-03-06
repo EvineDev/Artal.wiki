@@ -14,7 +14,7 @@ Purpose is to expose the structure of .PSD files into LÖVE.
 - `artal = require("artal")` Load Library
 - `psdTable = artal.newPSD(FileNameOrFileData)` full structure with the layers loaded in as images.
 - `psdTable = artal.newPSD(FileNameOrFileData, "info")` full structure.
-- `ImageDataOrNil, ox, oy = artal.newPSD(FileNameOrFileData, layerNumber)` ImageData, "Offset X" and "Offset Y" for the specified layer number, nil if the layer is empty / folder.
+- `ImageDataOrNil = artal.newPSD(FileNameOrFileData, layerNumber)` ImageData, ImageData for the specified layer number, nil if the layer is empty / folder.
 - `ImageData = artal.newPSD(FileNameOrFileData, "composed")` ImageData of the composed image as it's stored in the psd file itself. (Note that Photoshop has an slightly erroneous implementation composing the alpha into the composed image. So images without a fully opaque background will be slightly blended with white.)
 
 ### Sample code:
