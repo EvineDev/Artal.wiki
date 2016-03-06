@@ -8,6 +8,8 @@ Purpose is to expose the structure of .PSD files into LÖVE.
 - Clipping mode.
 - Structure, folder / image.
 
+![](https://u.pomf.is/sbzsva.gif)
+
 ## artal.lua
 - `artal = require("artal")` Load Library
 - `psdTable = artal.newPSD(FileNameOrFileData)` full structure with the layers loaded in as images.
