@@ -341,7 +341,7 @@ This structure is generated from writetable.lua. And you can use that to visuali
 }
 ```
 
-## psdShader.lua:
+### psdShader.lua:
 Small library to generate shaders for blending and clipping layers.
 Blendmodes implemented: Alpha, Multiply, Screen and Overlay.
 ```lua
@@ -352,7 +352,7 @@ psdShader.drawClip(drawOrderIndex,image,x,y,r,sx,sy,ox,oy,kx,ky) -- (Rotation an
 resultCanvas = psdShader.flatten(psdTableClipTo, psdTableBeingClipped, ...)
 ```
 
-## writetable.lua
+### writetable.lua
 Create a string from tables. So you can inspect tables created by artal.newPSD(). Or anything else for that matter.
 ```lua
 local writetable = require("writetable")
